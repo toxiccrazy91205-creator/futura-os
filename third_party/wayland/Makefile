@@ -20,6 +20,9 @@
 .POSIX:
 
 PLATFORM ?= host
+ifeq ($(PLATFORM),x86_64)
+    override PLATFORM := host
+endif
 
 WAYLAND_VERSION := 1.23.0
 WAYLAND_URL := https://gitlab.freedesktop.org/wayland/wayland/-/archive/$(WAYLAND_VERSION)/wayland-$(WAYLAND_VERSION).tar.gz
@@ -187,7 +190,7 @@ $(NATIVE_FILE): | $(STATE_DIR)
 	@{ \
 		echo "[binaries]"; \
 		echo "c = 'gcc'"; \
-		echo "cpp = 'gcc'"; \
+		echo "cpp = 'g++'"; \
 		echo "ar = 'ar'"; \
 		echo "pkg-config = 'pkg-config'"; \
 		echo "strip = 'strip'"; \

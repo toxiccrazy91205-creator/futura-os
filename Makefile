@@ -1604,6 +1604,15 @@ $(WAYLAND_COLOR_BIN):
 
 $(WAYLAND_SHELL_BIN):
 	@$(MAKE) -C src/user/shell/futura-shell all
+
+$(WL_SETTINGS_BIN):
+	@$(MAKE) -C src/user/clients/wl-settings all
+
+$(WL_FILES_BIN):
+	@$(MAKE) -C src/user/clients/wl-files all
+
+$(WL_WALLPAPER_BIN):
+	@$(MAKE) -C src/user/clients/wl-wallpaper all
 endif
 
 $(OBJ_DIR)/kernel/blobs:
@@ -1658,6 +1667,18 @@ $(WAYLAND_COLOR_BLOB): $(WAYLAND_COLOR_BIN) | $(OBJ_DIR)/kernel/blobs
 	@$(OBJCOPY) -I binary -O $(OBJCOPY_BIN_FMT) -B $(OBJCOPY_BIN_ARCH) $< $@
 
 $(WAYLAND_SHELL_BLOB): $(WAYLAND_SHELL_BIN) | $(OBJ_DIR)/kernel/blobs
+	@echo "OBJCOPY $@"
+	@$(OBJCOPY) -I binary -O $(OBJCOPY_BIN_FMT) -B $(OBJCOPY_BIN_ARCH) $< $@
+
+$(WL_SETTINGS_BLOB): $(WL_SETTINGS_BIN) | $(OBJ_DIR)/kernel/blobs
+	@echo "OBJCOPY $@"
+	@$(OBJCOPY) -I binary -O $(OBJCOPY_BIN_FMT) -B $(OBJCOPY_BIN_ARCH) $< $@
+
+$(WL_FILES_BLOB): $(WL_FILES_BIN) | $(OBJ_DIR)/kernel/blobs
+	@echo "OBJCOPY $@"
+	@$(OBJCOPY) -I binary -O $(OBJCOPY_BIN_FMT) -B $(OBJCOPY_BIN_ARCH) $< $@
+
+$(WL_WALLPAPER_BLOB): $(WL_WALLPAPER_BIN) | $(OBJ_DIR)/kernel/blobs
 	@echo "OBJCOPY $@"
 	@$(OBJCOPY) -I binary -O $(OBJCOPY_BIN_FMT) -B $(OBJCOPY_BIN_ARCH) $< $@
 

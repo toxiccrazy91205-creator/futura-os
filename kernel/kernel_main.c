@@ -1686,14 +1686,14 @@ void fut_kernel_main(void) {
     /* Early platform — CPU identification, timers, basic I/O */
     {
         extern int x86_cpuid_init(void);
-        extern int x86_tsc_init(void);
+        extern int x86_tsc_init(void *);
         extern int hpet_init(void);
         extern int cmos_rtc_init(void);
         extern int uart16550_init(void);
         extern int i8042_init(void);
 
         x86_cpuid_init();
-        x86_tsc_init();
+        x86_tsc_init(NULL);
         hpet_init();
         cmos_rtc_init();
         uart16550_init();
